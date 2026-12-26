@@ -5,6 +5,8 @@ import axios from 'axios'
 
 import './App.css'
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://backend-omega-three-45.vercel.app').replace(/\/$/, '')
+
 function App() {
 
     const navigate = useNavigate()
@@ -70,11 +72,12 @@ function App() {
         try {
 
             var loginDetails = await axios.post(
-                "http://localhost:3000/login",
+                `${API_BASE_URL}/login`,
                 {
                     email: email,
                     password: password
-                }
+                },
+                { timeout: 15000 }
             )
 
             if (loginDetails.data.success === true) {

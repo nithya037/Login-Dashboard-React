@@ -6,10 +6,6 @@ const add = express()
 
 add.use(cors())
 
-add.listen(3000, function () {
-    console.log("Port Running 3000...")
-})
-
 // Middleware function
 
 add.use(express.json())
@@ -39,3 +35,19 @@ add.post("/login", function (req, res) {
     }
 
 })
+
+add.get("/", function (req, res) {
+    res.json({
+        success: true,
+        message: "Backend API is running"
+    })
+})
+
+if (require.main === module) {
+    const port = process.env.PORT || 3000
+    add.listen(port, function () {
+        console.log(`Server running on port ${port}`)
+    })
+}
+
+module.exports = add
